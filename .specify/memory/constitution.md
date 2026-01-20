@@ -1,23 +1,24 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 0.0.0 → 1.0.0 (MAJOR - initial ratification)
+Version change: 1.0.0 → 1.1.0 (MINOR - new requirement added, constraint removed)
 
-Modified principles: N/A (initial version)
+Modified principles: None
 
 Added sections:
-  - Core Principles (6 principles: Safety First, Knowledge Integrity, Triage-First Routing, Single-Responsibility Agents, Test-First Development, Clean Code)
-  - Technology Stack & Environment
-  - Quality Standards
-  - Compliance Requirements
-  - Governance
+  - Development Workflow (scaffolding-openai-agents skill as pattern reference)
 
-Removed sections: N/A (initial version)
+Removed sections:
+  - CI/CD constraint removed from Technology Stack & Environment
+
+Clarifications (v1.1.0):
+  - scaffolding-openai-agents skill is a pattern reference, not a command
+  - Claude uses the skill during implementation to prevent hallucination of incorrect SDK syntax
 
 Templates requiring updates:
-  - .specify/templates/plan-template.md: ✅ Compatible (Constitution Check section exists)
-  - .specify/templates/spec-template.md: ✅ Compatible (requirements section aligns)
-  - .specify/templates/tasks-template.md: ✅ Compatible (TDD pattern supported)
+  - .specify/templates/plan-template.md: ✅ Compatible
+  - .specify/templates/spec-template.md: ✅ Compatible
+  - .specify/templates/tasks-template.md: ✅ Compatible
 
 Follow-up TODOs: None
 -->
@@ -113,7 +114,21 @@ All implementations MUST use the following stack:
 **Constraints**:
 - Dependencies MUST be pinned to specific versions
 - Virtual environments required for all development
-- CI/CD MUST run full test suite before merge
+
+## Development Workflow
+
+### Scaffolding Skill Requirement
+
+All code implementation MUST reference the `scaffolding-openai-agents` skill for correct patterns.
+
+- The skill contains verified OpenAI Agents SDK code patterns and syntax
+- Claude MUST use this skill when generating any agent-related code
+- Using the skill prevents hallucination of incorrect API syntax
+- All agent code, models, tools, and guardrails MUST follow patterns from the skill
+
+**Usage**: Claude references the skill automatically during implementation to ensure correct OpenAI Agents SDK syntax.
+
+**Rationale**: The OpenAI Agents SDK has specific patterns and APIs. Using the scaffolding skill as a reference ensures generated code matches actual SDK syntax, eliminating hallucination of non-existent methods or incorrect patterns.
 
 ## Quality Standards
 
@@ -191,4 +206,4 @@ The following topics MUST escalate to human support immediately:
 
 See `CLAUDE.md` for agent-specific development guidance and workflow instructions.
 
-**Version**: 1.0.0 | **Ratified**: 2026-01-21 | **Last Amended**: 2026-01-21
+**Version**: 1.1.0 | **Ratified**: 2026-01-21 | **Last Amended**: 2026-01-21
